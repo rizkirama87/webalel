@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favorite Person 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbeff0; --paper2:#f6dfe4; --ink:#5a2a3d; --rose:#c9456d; --rose-d:#a3345a;
+  --soft:#8c6474; --tape:#e9c46a99; --sage:#a9c9b4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px;
+  background:
+    radial-gradient(circle at 20% 15%,#ffffff88 0,transparent 40%),
+    radial-gradient(circle at 85% 90%,#e9b9c755 0,transparent 45%),
+    #f3d3dc;
+  font-family:'Lora',serif;color:var(--ink);overflow-x:hidden;
+}
+.hand{font-family:'Caveat',cursive}
+.hidden{display:none!important}
+
+/* ---------- ENVELOPE ---------- */
+#intro{width:100%;max-width:420px;text-align:center}
+#intro .hint{font-family:'Caveat',cursive;font-size:26px;margin-bottom:26px;color:var(--rose-d)}
+.env{position:relative;width:300px;height:200px;margin:90px auto 0;cursor:pointer;
+  filter:drop-shadow(0 14px 22px #8a3a5c44);transition:transform .3s}
+.env:hover{transform:translateY(-4px)}
+.env .back{position:absolute;inset:0;background:#e8a3b8;border-radius:6px}
+.env .letter{position:absolute;left:14px;right:14px;top:10px;height:170px;background:#fffafa;border-radius:4px;
+  padding:18px 14px;font-family:'Caveat',cursive;font-size:22px;line-height:1.3;color:var(--ink);
+  transition:transform .9s .45s cubic-bezier(.2,.8,.2,1);z-index:2}
+.env .front{position:absolute;inset:0;z-index:3;
+  background:
+   linear-gradient(to bottom right,transparent 49.5%,#f2b8c9 50%) left/50% 100% no-repeat,
+   linear-gradient(to bottom left,transparent 49.5%,#f0adc0 50%) right/50% 100% no-repeat;
+  border-radius:6px}
+.env .flap{position:absolute;left:0;right:0;top:0;height:105px;z-index:4;transform-origin:top;
+  background:#dd8aa4;clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .6s,z-index 0s .3s}
+.env .seal{position:absolute;left:50%;top:80px;transform:translateX(-50%);z-index:5;font-size:34px;
+  transition:opacity .3s;animation:beat 1.6s infinite}
+@keyframes beat{50%{transform:translateX(-50%) scale(1.15)}}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0}
+.env.open .letter{transform:translateY(-120px)}
+.env.open{cursor:default}
+#startBtn{margin-top:70px}
+
+/* ---------- BOOK ---------- */
+#book{width:100%;max-width:480px}
+.title{font-family:'Caveat',cursive;font-size:38px;text-align:center;color:var(--rose-d);margin-bottom:10px}
+.page{
+  position:relative;background:var(--paper);border-radius:6px 18px 18px 6px;padding:30px 24px 24px 38px;
+  min-height:540px;display:flex;flex-direction:column;
+  box-shadow:0 18px 40px #8a3a5c44, inset 14px 0 18px -12px #c9456d33;
+  background-image:repeating-linear-gradient(transparent 0 31px,#e8c4cf55 31px 32px);
+}
+.page::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:2px;
+  background:repeating-linear-gradient(to bottom,#c9456d66 0 10px,transparent 10px 22px)}
+.page.turn{animation:turn .5s ease}
+@keyframes turn{from{opacity:0;transform:perspective(900px) rotateY(-14deg) translateX(14px)}to{opacity:1;transform:none}}
+.page h2{font-family:'Caveat',cursive;font-size:34px;line-height:1.1;margin-bottom:10px;color:var(--rose-d)}
+.page p.msg{font-size:15.5px;line-height:2.05rem;margin-bottom:10px}
+.note{font-family:'Caveat',cursive;font-size:22px;color:var(--soft);margin-top:auto;padding-top:10px;transform:rotate(-1.5deg)}
+.stage{flex:1}
+
+/* polaroid */
+.polaroid{position:relative;width:78%;max-width:280px;margin:18px auto 14px;background:#fff;padding:11px 11px 14px;
+  box-shadow:0 8px 20px #8a3a5c44;transform:rotate(-3deg);animation:drop .7s cubic-bezier(.2,1.2,.4,1)}
+.polaroid.alt{transform:rotate(2.5deg)}
+.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;
+  background:var(--tape);transform:rotate(-4deg)}
+.polaroid .ph{width:100%;height:240px;background:linear-gradient(135deg,#f5c6d4,#e3d3f5);display:flex;
+  align-items:center;justify-content:center;font-size:44px;overflow:hidden}
+.polaroid img{width:100%;height:100%;object-fit:cover;display:block}
+.polaroid .cap{font-family:'Caveat',cursive;font-size:24px;text-align:center;margin-top:10px;color:var(--ink)}
+@keyframes drop{from{opacity:0;transform:translateY(-30px) rotate(10deg) scale(.85)}}
+
+/* memory corner */
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.sticky{padding:14px 12px 12px;font-family:'Caveat',cursive;font-size:21px;line-height:1.15;
+  box-shadow:0 5px 10px #8a3a5c33;cursor:pointer;transition:transform .25s;position:relative}
+.sticky::before{content:"📌";position:absolute;top:-10px;left:50%;font-size:16px}
+.sticky:nth-child(1){background:#fff1a8;transform:rotate(-2deg)}
+.sticky:nth-child(2){background:#ffd0dd;transform:rotate(1.8deg)}
+.sticky:nth-child(3){background:#d6efe0;transform:rotate(1.2deg)}
+.sticky:nth-child(4){background:#e4dbff;transform:rotate(-1.6deg)}
+.sticky:hover{transform:rotate(0) scale(1.05);z-index:2}
+
+/* galeri foto dia */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:14px}
+.mini{position:relative;background:#fff;padding:7px 7px 6px;box-shadow:0 5px 12px #8a3a5c44;cursor:pointer;
+  transition:transform .25s;border:none;text-align:center;font:inherit;color:inherit;border-radius:0}
+.mini:nth-child(odd){transform:rotate(-2.5deg)}
+.mini:nth-child(even){transform:rotate(2deg)}
+.mini:nth-child(3n)::before{content:"";position:absolute;top:-9px;left:50%;width:56px;height:18px;margin-left:-28px;background:var(--tape);transform:rotate(3deg)}
+.mini:hover,.mini:focus-visible{transform:rotate(0) scale(1.06);z-index:2;outline:none}
+.mini .ph{width:100%;height:120px;background:linear-gradient(135deg,#f5c6d4,#e3d3f5);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}
+.mini img{width:100%;height:100%;object-fit:cover;display:block}
+.mini .cap{font-family:'Caveat',cursive;font-size:19px;margin-top:4px;line-height:1.1}
+
+#lightbox{position:fixed;inset:0;z-index:40;background:#3d1a2af0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;animation:fade .3s}
+#lightbox .frame{background:#fff;padding:12px 12px 16px;max-width:92vw;box-shadow:0 20px 50px #0008;transform:rotate(-1.5deg)}
+#lightbox .big{width:min(82vw,380px);height:min(60vh,440px);background:linear-gradient(135deg,#f5c6d4,#e3d3f5);display:flex;align-items:center;justify-content:center;font-size:70px;overflow:hidden}
+#lightbox img{width:100%;height:100%;object-fit:cover}
+#lightbox .lcap{font-family:'Caveat',cursive;font-size:28px;text-align:center;margin-top:10px;color:var(--ink)}
+#lightbox .lnav{display:flex;gap:14px;margin-top:22px;align-items:center}
+#lightbox .count{font-family:'Caveat',cursive;font-size:22px;color:#fff}
+
+/* promises */
+.promises{list-style:none;margin-top:6px}
+.promises li{display:flex;gap:12px;align-items:flex-start;padding:9px 4px;cursor:pointer;
+  font-size:15px;line-height:1.5;border-bottom:1px dashed #c9456d44}
+.stamp{flex:none;width:30px;height:30px;border:2px dashed var(--rose);border-radius:50%;display:flex;
+  align-items:center;justify-content:center;font-size:16px;color:transparent;transition:.3s}
+.promises li.done .stamp{background:var(--rose);color:#fff;border-style:solid;transform:rotate(-12deg) scale(1.1)}
+.promises li.done span.t{color:var(--soft)}
+.hintline{font-family:'Caveat',cursive;font-size:20px;color:var(--soft);margin-top:10px}
+
+/* nav */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;padding-top:14px}
+button{font-family:'Caveat',cursive;font-size:23px;font-weight:700;border:none;border-radius:30px;padding:8px 22px;
+  cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn-main{background:var(--rose);color:#fff;box-shadow:0 5px 0 var(--rose-d)}
+.btn-main:active{transform:translateY(3px);box-shadow:0 2px 0 var(--rose-d)}
+.btn-ghost{background:#fff;color:var(--rose-d);box-shadow:0 3px 8px #8a3a5c33}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:16px}
+.dot{width:8px;height:8px;border-radius:9px;background:#d9a3b5;transition:.3s}
+.dot.on{width:22px;background:var(--rose)}
+
+/* ending */
+.choices{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:20px;min-height:150px}
+#yes{font-size:27px;padding:12px 30px;transition:transform .35s}
+#no{background:#fff;color:var(--soft);box-shadow:0 3px 8px #8a3a5c33;transition:transform .35s,opacity .35s}
+.reply{font-family:'Caveat',cursive;font-size:24px;text-align:center;color:var(--rose-d);min-height:34px;margin-top:6px}
+
+#thanks{position:fixed;inset:0;z-index:50;background:#fbeff0f2;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:30px;animation:fade .8s}
+#thanks .big{font-size:80px;animation:beat2 1.4s infinite}
+#thanks h2{font-family:'Caveat',cursive;font-size:44px;color:var(--rose-d);margin:10px 0}
+#thanks p{max-width:340px;line-height:1.8;font-size:16px}
+@keyframes beat2{50%{transform:scale(1.15)}}
+@keyframes fade{from{opacity:0}}
+
+.fall{position:fixed;top:-30px;pointer-events:none;z-index:60;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(360deg);opacity:.2}}
+.footer{text-align:center;font-family:'Caveat',cursive;font-size:20px;color:var(--soft);margin-top:14px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ AMPLOP ============ -->
+<section id="intro">
+  <p class="hint">Ada surat buat kamu… Aurelia Anandhyta Putri Muchrom 💌</p>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Buka amplop">
+    <div class="back"></div>
+    <div class="letter">Untuk manusia favoritku,<br>aku punya sesuatu yang<br>mau aku bilang…</div>
+    <div class="front"></div>
+    <div class="flap"></div>
+    <div class="seal">💗</div>
+  </div>
+  <button class="btn-main hidden" id="startBtn">Buka buku ini</button>
+</section>
+
+<!-- ============ BUKU ============ -->
+<main id="book" class="hidden">
+  <div class="title">Kenangan Kita Nduttt 💗</div>
+  <div class="page" id="page"></div>
+  <div class="dots" id="dots"></div>
+  <div class="footer">Made with love, khusus buat kamu ♡</div>
+</main>
+
+<div id="lightbox" class="hidden" role="dialog" aria-label="Foto diperbesar">
+  <div class="frame">
+    <div class="big" id="lbBig"></div>
+    <div class="lcap" id="lbCap"></div>
+  </div>
+  <div class="lnav">
+    <button class="btn-ghost" id="lbPrev" aria-label="Foto sebelumnya">←</button>
+    <span class="count" id="lbCount"></span>
+    <button class="btn-ghost" id="lbNext" aria-label="Foto berikutnya">→</button>
+    <button class="btn-main" id="lbClose">Tutup</button>
+  </div>
+</div>
+
+<div id="thanks" class="hidden">
+  <div class="big">🫂</div>
+  <h2>Makasih ya, sayang 💗</h2>
+  <p id="thanksMsg"></p>
+  <button class="btn-main" style="margin-top:26px" onclick="restart()">Baca dari awal ↻</button>
+</div>
+
+<script>
+// ==========================================
+// ISI KONTEN DI SINI (ganti sesuai ceritamu)
+// ==========================================
+const NAMA_KAMU = "aku";          // contoh: "Rafi"
+const FOTO_PLACEHOLDER = "📷";    // tampil kalau foto belum ada
+
+// FOTO KHUSUS DIA: taruh di folder foto/dia/ lalu ganti nama & caption di bawah.
+// Mau tambah foto? Tambah satu baris. Mau kurangi? Hapus barisnya.
+const GALERI_DIA = [
+  { src:"foto/dia/dia1.jpg", cap:"Senyum favoritku" },
+  { src:"foto/dia/dia2.jpg", cap:"Cantik tanpa usaha" },
+  { src:"foto/dia/dia3.jpg", cap:"Lagi cantik - cantiknya" },
+  { src:"foto/dia/dia4.jpg", cap:"Mata yang bikin tenang" },
+  { src:"foto/dia/dia5.jpg", cap:"Hari itu, aku ingat" },
+  { src:"foto/dia/dia6.jpg", cap:"Kamu & tawamu" },
+  { src:"foto/dia/dia7.jpg", cap:"Manusia favoritku" },
+  { src:"foto/dia/dia8.jpg", cap:"Aku sayang kamu" }
+];
+
+const pages = [
+ { type:"text", title:"Hai, kamu… 🐻‍❄️",
+   msg:"Jangan buru-buru ditutup yaa. Aku nyusun buku kecil ini buat kamu. Tenang, nggak ada soal matematika kok. Baca sampai habiss yaa enduttt 😭",
+   note:"Baca pelan-pelan yaa ndutt💌" },
+
+ { type:"photo", title:"Masih ingat ini?", photo:"foto/foto1.jpg", cap:"One of my favorite memories ♡",
+   msg:"Tiap lihat foto ini, aku ingat betapa berharganya momen kecil bareng kamu." },
+
+ { type:"text", title:"Aku mau minta maaf… 🥺",
+   msg:"Maaf ya, Ndut, atas kejadian kemarin yang bikin kamu nggak mood dan merasa nggak nyaman. Aku sadar omonganku salah dan seharusnya aku bisa lebih peka sama perasaan dan kondisi kamu. Aku bakal lebih hati-hati dalam bicara dan lebih memahami kamu ke depannya. Maaf ya, Sayang, makasih udah sabar sama aku. Aku sayang kamu.",
+   note:"Love You Enduttt." },
+
+ { type:"photo", alt:true, title:"Kita pernah sebahagia ini", photo:"foto/foto2.jpg", cap:"My favorite person",
+   msg:"Aku nggak mau melupakan semua hal baik yang pernah kita lewati." },
+
+ { type:"memory", title:"Memory corner 📌",
+   msg:"Hal-hal kecil tentang kamu yang nggak mau aku lupain:",
+   notes:[
+     "Obrolan random kita waktu kita lagi sama sama baik 🌙",
+     "Kamu yang selalu cerita tentang \"Bayi Kamu\" 😆",
+     "Kamu yang selalu nanyain \"jadi main emel tidak, otw imo?\" 🍚",
+     "Kamu yang selalu cari diskon shopee 🫶"
+   ],
+   note:"Tap catatannya, ada yang goyang 😝" },
+
+ { type:"gallery", title:"Semua tentang kamu 📸",
+   msg:"Ini koleksi foto kamu yang aku simpan. Setiap fotonya bikin aku senyum sendiri.",
+   note:"Tap foto buat memperbesar 🔍" },
+
+ { type:"photo", title:"Satu lagi kenangan kita", photo:"foto/foto3.jpg", cap:"I want more moments with you ♡",
+   msg:"Aku masih pengin punya banyak cerita dan foto baru bareng kamu." },
+
+ { type:"text", title:"Aku memang bukan manusia sempurna ndutt… ",
+   msg:"Sayang, aku minta maaf ya. Aku sadar kadang otakku overthinking dan itu bikin kamu jadi badmood. Aku nggak mau jadiin itu alasan buat ngulang kesalahan yang sama. Mulai sekarang aku bakal lebih sadar, dan kalau lagi overthinking, aku akan ngomong baik-baik ke kamu, bukan malah bikin kamu capek. Makasih udah sabar sama aku. Aku sayang kamu.",
+   note:"Aku juga butuh belajar banyak dari masalah ini." },
+
+ { type:"promises", title:"Janjiku buat kamu 🤞",
+   msg:"Bukan cuma kata maaf. Ini yang bakal aku usahakan:",
+   items:[
+     "Bakal usahain apapun yang kamu mau, aku bakal usahain semua.",
+     "Bilang dengan jujur kalau aku salah, aku bakal minta maaf.",
+     "Sering - sering ngertiin keaadan kamu.",
+     "Lebih sering bilang terima kasih dan sayang."
+   ],
+   note:"Tap tiap janji buat nge-stamp 💮" },
+
+ { type:"photo", alt:true, title:"Terima kasih sudah hadir", photo:"foto/foto4.jpg", cap:"You are special to me",
+   msg:"Terima kasih sudah jadi bagian dari ceritaku. Aku menghargai setiap waktu bersamamu." },
+
+ { type:"final", title:"Jadi… boleh kita baikan? 💞",
+   msg:"Aku sayang kamu. Aku nggak berharap kamu langsung lupa semuanya, tapi aku berharap kamu mau kasih kita kesempatan buat memperbaikinya.",
+   yes:"Aku maafin kamu ♡", no:"Masih ngambek 😤",
+   noReplies:[
+     "Oke, aku ngerti. Aku tunggu ya 🥺",
+     "Boleh kok ngambek dulu. Aku nggak ke mana-mana.",
+     "Aku traktir es krim deh? 🍦",
+     "Tombol itu makin kecil lho… 👀",
+     "Yaudah, tombol maafin udah aku gedein ya 😭"
+   ],
+   thanks:"Aku bakal pegang janji-janji tadi. Terima kasih sudah mau kasih aku kesempatan. Aku sayang kamu. 💗" }
+];
+
+// ==========================================
+// SISTEM
+// ==========================================
+const $ = id => document.getElementById(id);
+let idx = 0, noCount = 0;
+
+/* amplop */
+const env = $("env");
+function openEnv(){
+  if(env.classList.contains("open")) return;
+  env.classList.add("open");
+  setTimeout(()=>$("startBtn").classList.remove("hidden"),1200);
+}
+env.addEventListener("click",openEnv);
+env.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" ") openEnv(); });
+$("startBtn").onclick=()=>{
+  $("intro").classList.add("hidden");
+  $("book").classList.remove("hidden");
+  render(true);
+};
+
+function esc(s){ return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+function render(anim){
+  const p = pages[idx], el = $("page");
+  let body = "";
+
+  if(p.type==="photo"){
+    body = `<div class="stage"><div class="polaroid ${p.alt?"alt":""}">
+      <div class="ph"><img src="${p.photo}" alt="Kenangan kita" onerror="this.remove()">${FOTO_PLACEHOLDER}</div>
+      <div class="cap">${esc(p.cap)}</div></div>
+      <p class="msg">${esc(p.msg)}</p></div>`;
+  } else if(p.type==="memory"){
+    body = `<div class="stage"><p class="msg">${esc(p.msg)}</p><div class="notes">${
+      p.notes.map(n=>`<div class="sticky" tabindex="0">${esc(n)}</div>`).join("")}</div></div>`;
+  } else if(p.type==="gallery"){
+    body = `<div class="stage"><p class="msg">${esc(p.msg)}</p><div class="gallery">${
+      GALERI_DIA.map((g,i)=>`<button class="mini" data-i="${i}" aria-label="Perbesar foto ${i+1}">
+        <div class="ph"><img src="${g.src}" alt="${esc(g.cap)}" loading="lazy" onerror="this.remove()">📷</div>
+        <div class="cap">${esc(g.cap)}</div></button>`).join("")}</div></div>`;
+  } else if(p.type==="promises"){
+    body = `<div class="stage"><p class="msg">${esc(p.msg)}</p><ul class="promises">${
+      p.items.map(t=>`<li tabindex="0"><div class="stamp">♥</div><span class="t">${esc(t)}</span></li>`).join("")
+    }</ul><div class="hintline" id="pLeft"></div></div>`;
+  } else if(p.type==="final"){
+    body = `<div class="stage"><p class="msg">${esc(p.msg)}</p>
+      <div class="choices"><button class="btn-main" id="yes">${esc(p.yes)}</button>
+      <button id="no">${esc(p.no)}</button></div><div class="reply" id="reply"></div></div>`;
+  } else {
+    body = `<div class="stage"><p class="msg">${esc(p.msg)}</p></div>`;
+  }
+
+  const showNext = p.type!=="final";
+  el.innerHTML = `<h2>${esc(p.title)}</h2>${body}
+    <div class="note">${esc(p.note||"")}</div>
+    <div class="nav">
+      <button class="btn-ghost" id="back" ${idx===0?'style="visibility:hidden"':""}>← Kembali</button>
+      ${showNext?'<button class="btn-main" id="next">Lanjut →</button>':'<span></span>'}
+    </div>`;
+
+  if(anim){ el.classList.remove("turn"); void el.offsetWidth; el.classList.add("turn"); }
+
+  $("back").onclick=()=>go(-1);
+  if(showNext) $("next").onclick=()=>go(1);
+  $("dots").innerHTML = pages.map((_,i)=>`<span class="dot ${i===idx?"on":""}"></span>`).join("");
+
+  if(p.type==="memory") el.querySelectorAll(".sticky").forEach(s=>{
+    const wiggle=()=>s.animate([{rotate:"0deg"},{rotate:"-4deg"},{rotate:"4deg"},{rotate:"0deg"}],{duration:400});
+    s.onclick=wiggle; s.onkeydown=e=>{if(e.key==="Enter")wiggle()};
+  });
+  if(p.type==="gallery") el.querySelectorAll(".mini").forEach(b=>b.onclick=()=>openLb(+b.dataset.i));
+  if(p.type==="promises") setupPromises(p);
+  if(p.type==="final") setupFinal(p);
+}
+
+/* lightbox galeri */
+let lbIdx = 0;
+function showLb(){
+  const g = GALERI_DIA[lbIdx];
+  $("lbBig").innerHTML = `<img src="${g.src}" alt="${esc(g.cap)}" onerror="this.remove()">📷`;
+  $("lbCap").textContent = g.cap;
+  $("lbCount").textContent = `${lbIdx+1} / ${GALERI_DIA.length}`;
+}
+function openLb(i){ lbIdx=i; showLb(); $("lightbox").classList.remove("hidden"); $("lbClose").focus(); }
+function closeLb(){ $("lightbox").classList.add("hidden"); }
+function stepLb(d){ lbIdx=(lbIdx+d+GALERI_DIA.length)%GALERI_DIA.length; showLb(); }
+$("lbPrev").onclick=()=>stepLb(-1);
+$("lbNext").onclick=()=>stepLb(1);
+$("lbClose").onclick=closeLb;
+$("lightbox").addEventListener("click",e=>{ if(e.target.id==="lightbox") closeLb(); });
+document.addEventListener("keydown",e=>{
+  if($("lightbox").classList.contains("hidden")) return;
+  if(e.key==="Escape") closeLb();
+  if(e.key==="ArrowLeft") stepLb(-1);
+  if(e.key==="ArrowRight") stepLb(1);
+});
+
+function go(d){ idx = Math.max(0,Math.min(pages.length-1,idx+d)); render(true); }
+
+function setupPromises(p){
+  const lis=[...document.querySelectorAll(".promises li")];
+  const upd=()=>{
+    const left = lis.filter(l=>!l.classList.contains("done")).length;
+    $("pLeft").textContent = left ? `Love You Sayanggg` : "Semua sudah di-stamp. Aku serius 🥹";
+  };
+  lis.forEach(li=>{
+    const t=()=>{ li.classList.toggle("done"); upd(); if(li.classList.contains("done")) burst(3); };
+    li.onclick=t; li.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}};
+  });
+  upd();
+}
+
+function setupFinal(p){
+  noCount=0;
+  const yes=$("yes"), no=$("no");
+  no.onclick=()=>{
+    noCount++;
+    $("reply").textContent = p.noReplies[Math.min(noCount-1,p.noReplies.length-1)];
+    yes.style.transform=`scale(${1+noCount*0.18})`;
+    yes.style.marginBottom=`${noCount*8}px`;
+    no.style.transform=`scale(${Math.max(.45,1-noCount*0.14)})`;
+    if(noCount>=5) no.style.opacity=.35;
+  };
+  yes.onclick=()=>{
+    burst(40);
+    $("thanksMsg").textContent=p.thanks;
+    $("thanks").classList.remove("hidden");
+  };
+}
+
+function restart(){
+  $("thanks").classList.add("hidden");
+  idx=0; render(true);
+}
+
+/* hati jatuh */
+function burst(n){
+  for(let i=0;i<n;i++) setTimeout(()=>heart(),i*60);
+}
+function heart(){
+  const h=document.createElement("div");
+  h.className="fall";
+  h.textContent=["💗","💕","🌸","✨","💖"][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(16+Math.random()*22)+"px";
+  h.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6500);
+}
+setInterval(()=>{ if(!document.hidden && !$("book").classList.contains("hidden")) heart(); },1800);
+</script>
+</body>
+</html>
